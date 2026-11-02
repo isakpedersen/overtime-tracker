@@ -74,6 +74,7 @@ fun LogScreen(viewModel: LogViewModel = viewModel(factory = LogViewModel.Factory
         AddSessionDialog(
             day = day,
             month = log.month,
+            monthSessions = log.days.flatMap { it.sessions },
             onDateChange = viewModel::changeAddDate,
             onDismiss = viewModel::stopAdding,
             onSave = {
@@ -91,6 +92,7 @@ fun LogScreen(viewModel: LogViewModel = viewModel(factory = LogViewModel.Factory
         }
         DayOverviewSheet(
             day = openDay,
+            monthSessions = log.days.flatMap { it.sessions },
             onDismiss = viewModel::closeDay,
             onUpdate = viewModel::updateSession,
             onDelete = viewModel::deleteSession,

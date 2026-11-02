@@ -13,6 +13,9 @@
     <string name="timer_stop_description">Stopp timer</string>
     <string name="timer_registered_today">Registrert i dag</string>
 
+    <string name="timer_notification_channel">Tidtaker</string>
+    <string name="timer_notification_title">Registrerer overtid</string>
+
     <string name="log_previous_month">Forrige måned</string>
     <string name="log_next_month">Neste måned</string>
     <string name="log_column_day">DAG</string>
@@ -32,7 +35,9 @@
     <string name="session_duration">Varighet: %1$s</string>
     <string name="session_duration_next_day">Varighet: %1$s · slutter neste dag</string>
     <string name="session_times_equal">Start og slutt kan ikke være like</string>
-    <string name="session_end_before_start_warning">Slutt er før start. Er du sikker på at dette stemmer?</string>
+    <string name="session_end_before_start_warning">Slutt er før start.</string>
+    <string name="session_overlap_warning">Overlapper med %1$s.</string>
+    <string name="session_confirm_question">Er du sikker på at dette stemmer?</string>
     <string name="action_ok">OK</string>
     <string name="action_save">Lagre</string>
     <string name="action_save_anyway">Lagre likevel</string>

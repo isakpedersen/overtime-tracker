@@ -32,6 +32,7 @@ import java.time.ZoneOffset
 fun AddSessionDialog(
     day: LogDay,
     month: YearMonth,
+    monthSessions: List<Session>,
     onDateChange: (LocalDate) -> Unit,
     onDismiss: () -> Unit,
     onSave: (Session) -> Unit,
@@ -45,6 +46,7 @@ fun AddSessionDialog(
         title = stringResource(R.string.session_add),
         session = draft,
         isNew = true,
+        otherSessions = monthSessions,
         zone = zone,
         header = {
             Column {

@@ -38,6 +38,7 @@ import io.github.isakpedersen.overtid.data.LogDay
 import io.github.isakpedersen.overtid.data.Session
 import io.github.isakpedersen.overtid.data.edited
 import io.github.isakpedersen.overtid.data.minutes
+import io.github.isakpedersen.overtid.data.overlapping
 import io.github.isakpedersen.overtid.ui.theme.Accent
 import io.github.isakpedersen.overtid.ui.theme.DividerColor
 import io.github.isakpedersen.overtid.ui.theme.Muted
@@ -52,6 +53,7 @@ import java.time.ZoneId
 @Composable
 fun DayOverviewSheet(
     day: LogDay,
+    monthSessions: List<Session>,
     onDismiss: () -> Unit,
     onUpdate: (Session) -> Unit,
     onDelete: (Session) -> Unit,
@@ -91,6 +93,7 @@ fun DayOverviewSheet(
             title = stringResource(R.string.session_edit),
             session = session,
             isNew = false,
+            otherSessions = monthSessions,
             zone = zone,
             onDismiss = { editing = null },
             onSave = {
@@ -153,6 +156,7 @@ fun SessionDialog(
     title: String,
     session: Session,
     isNew: Boolean,
+    otherSessions: List<Session>,
     zone: ZoneId,
     header: @Composable () -> Unit = {},
     onDismiss: () -> Unit,
@@ -169,7 +173,10 @@ fun SessionDialog(
     val isUnchanged = !isNew && edited == session
     val canSave = isUnchanged || edited.minutes > 0
     // An end before the start is saved as the next day, which is easy to do by mistake.
-    val needsConfirmation = !isUnchanged && endTime < startTime
+    val endsBeforeStart = !isUnchanged && endTime < startTime
+    // Overlapping sessions both count in full, which would inflate the totals.
+    val overlaps = if (isUnchanged) emptyList() else edited.overlapping(otherSessions)
+    val needsConfirmation = endsBeforeStart || overlaps.isNotEmpty()
     val endsLaterDay =
         edited.end.atZone(zone).toLocalDate() != edited.start.atZone(zone).toLocalDate()
 
@@ -204,8 +211,25 @@ fun SessionDialog(
                             )
                             Text(duration, style = OvertidText.BodyStrong, color = Stop)
                         }
+                        if (endsBeforeStart) {
+                            Text(
+                                text = stringResource(R.string.session_end_before_start_warning),
+                                style = OvertidText.Body,
+                                color = Stop,
+                            )
+                        }
+                        if (overlaps.isNotEmpty()) {
+                            Text(
+                                text = stringResource(
+                                    R.string.session_overlap_warning,
+                                    overlaps.joinToString { formatSessionRange(it, zone) },
+                                ),
+                                style = OvertidText.Body,
+                                color = Stop,
+                            )
+                        }
                         Text(
-                            text = stringResource(R.string.session_end_before_start_warning),
+                            text = stringResource(R.string.session_confirm_question),
                             style = OvertidText.Body,
                             color = Stop,
                         )

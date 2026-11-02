@@ -7,6 +7,7 @@ import io.github.isakpedersen.overtid.data.defaultAddDate
 import io.github.isakpedersen.overtid.data.edited
 import io.github.isakpedersen.overtid.data.minutes
 import io.github.isakpedersen.overtid.data.newSessionDraft
+import io.github.isakpedersen.overtid.data.overlapping
 import io.github.isakpedersen.overtid.ui.timerUiState
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -179,6 +180,53 @@ class TotalsTest {
             .edited(LocalTime.of(16, 30), LocalTime.of(16, 30), oslo)
 
         assertEquals(0L, edited.minutes)
+    }
+
+    @Test
+    fun `sessions sharing time overlap`() {
+        val existing = session("2026-11-02T16:00:00", "2026-11-02T17:00:00").copy(id = 1)
+
+        val partly = session("2026-11-02T16:30:00", "2026-11-02T17:30:00")
+        val inside = session("2026-11-02T16:15:00", "2026-11-02T16:45:00")
+        val around = session("2026-11-02T15:00:00", "2026-11-02T18:00:00")
+
+        assertEquals(listOf(existing), partly.overlapping(listOf(existing)))
+        assertEquals(listOf(existing), inside.overlapping(listOf(existing)))
+        assertEquals(listOf(existing), around.overlapping(listOf(existing)))
+    }
+
+    @Test
+    fun `sessions that only touch do not overlap`() {
+        val existing = session("2026-11-02T16:00:00", "2026-11-02T17:00:00").copy(id = 1)
+
+        val after = session("2026-11-02T17:00:00", "2026-11-02T18:00:00")
+        val before = session("2026-11-02T15:00:00", "2026-11-02T16:00:00")
+
+        assertEquals(emptyList<Session>(), after.overlapping(listOf(existing)))
+        assertEquals(emptyList<Session>(), before.overlapping(listOf(existing)))
+    }
+
+    @Test
+    fun `seconds don't create an overlap the times on screen don't show`() {
+        val existing = session("2026-11-02T16:00:00", "2026-11-02T17:00:40").copy(id = 1)
+        val next = session("2026-11-02T17:00:10", "2026-11-02T18:00:00")
+
+        assertEquals(emptyList<Session>(), next.overlapping(listOf(existing)))
+    }
+
+    @Test
+    fun `a session doesn't overlap itself`() {
+        val existing = session("2026-11-02T16:00:00", "2026-11-02T17:00:00").copy(id = 1)
+
+        assertEquals(emptyList<Session>(), existing.overlapping(listOf(existing)))
+    }
+
+    @Test
+    fun `a session past midnight overlaps one early the next day`() {
+        val lateNight = session("2026-11-02T23:00:00", "2026-11-03T01:00:00").copy(id = 1)
+        val earlyMorning = session("2026-11-03T00:30:00", "2026-11-03T02:00:00")
+
+        assertEquals(listOf(lateNight), earlyMorning.overlapping(listOf(lateNight)))
     }
 
     @Test

@@ -33,6 +33,20 @@ val Session.minutes: Long
         end.truncatedTo(ChronoUnit.MINUTES),
     ).toMinutes()
 
+/**
+ * The other sessions that share time with this one, compared in whole minutes like [minutes], so
+ * one session ending at 17:00 and another starting at 17:00 don't overlap.
+ */
+fun Session.overlapping(others: List<Session>): List<Session> {
+    val thisStart = start.truncatedTo(ChronoUnit.MINUTES)
+    val thisEnd = end.truncatedTo(ChronoUnit.MINUTES)
+    return others.filter { other ->
+        other.id != id &&
+            thisStart < other.end.truncatedTo(ChronoUnit.MINUTES) &&
+            other.start.truncatedTo(ChronoUnit.MINUTES) < thisEnd
+    }
+}
+
 /** Sessions count towards the local day they start on, even if they run past midnight. */
 fun buildMonthLog(month: YearMonth, sessions: List<Session>, zone: ZoneId): MonthLog {
     val sessionsByDay = sessions.groupBy { it.start.atZone(zone).toLocalDate() }
