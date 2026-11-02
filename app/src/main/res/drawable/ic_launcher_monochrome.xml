@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Clock face -->
+    <path android:pathData="M54,37.2a16.8,16.8 0,1 1,0 33.6a16.8,16.8 0,1 1,0 -33.6z"
+        android:strokeColor="#FFFFFFFF" android:strokeWidth="4.2" android:fillColor="#00000000"/>
+    <!-- Hands -->
+    <path android:pathData="M54,54V44.4M54,54l6.4,4.3"
+        android:strokeColor="#FFFFFFFF" android:strokeWidth="3.8" android:strokeLineCap="round" android:fillColor="#00000000"/>
+    <!-- Overtime arc -->
+    <path android:pathData="M54,29A25.0,25.0 0,0 1,79 54"
+        android:strokeColor="#FFFFFFFF" android:strokeWidth="5.2" android:strokeLineCap="round" android:fillColor="#00000000"/>
+</vector>
