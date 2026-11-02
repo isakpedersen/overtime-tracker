@@ -1,0 +1,56 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="nb">
+    <string name="app_name">Overtid</string>
+
+    <string name="tab_timer">Tidtaker</string>
+    <string name="tab_log">Logg</string>
+
+    <string name="timer_overline">OVERTID</string>
+    <string name="timer_status_idle">Ikke startet</string>
+    <string name="timer_status_running">Timer startet %1$s</string>
+    <string name="timer_start">START</string>
+    <string name="timer_stop">STOPP</string>
+    <string name="timer_start_description">Start timer</string>
+    <string name="timer_stop_description">Stopp timer</string>
+    <string name="timer_registered_today">Registrert i dag</string>
+
+    <string name="log_previous_month">Forrige måned</string>
+    <string name="log_next_month">Neste måned</string>
+    <string name="log_column_day">DAG</string>
+    <string name="log_column_logged">OVERTID LOGGET</string>
+    <string name="log_open_day">Vis økter</string>
+
+    <string name="day_total">Totalt %1$s</string>
+    <string name="log_add_manually">+ Legg til økt manuelt</string>
+    <string name="session_add">Legg til økt</string>
+    <string name="session_date">Dato</string>
+    <string name="session_edit">Rediger økt</string>
+    <string name="session_delete">Slett økt</string>
+    <string name="session_delete_title">Slette økten?</string>
+    <string name="session_delete_message">%1$s (%2$s) slettes for godt.</string>
+    <string name="session_start">Start</string>
+    <string name="session_end">Slutt</string>
+    <string name="session_duration">Varighet: %1$s</string>
+    <string name="session_duration_next_day">Varighet: %1$s · slutter neste dag</string>
+    <string name="session_times_equal">Start og slutt kan ikke være like</string>
+    <string name="session_end_before_start_warning">Slutt er før start. Er du sikker på at dette stemmer?</string>
+    <string name="action_ok">OK</string>
+    <string name="action_save">Lagre</string>
+    <string name="action_save_anyway">Lagre likevel</string>
+    <string name="action_delete">Slett</string>
+    <string name="action_cancel">Avbryt</string>
+    <plurals name="log_total_days">
+        <item quantity="one">Totalt · %1$d dag</item>
+        <item quantity="other">Totalt · %1$d dager</item>
+    </plurals>
+
+    <!-- Monday first, matching java.time.DayOfWeek ordering. -->
+    <string-array name="weekdays_short">
+        <item>Man</item>
+        <item>Tir</item>
+        <item>Ons</item>
+        <item>Tor</item>
+        <item>Fre</item>
+        <item>Lør</item>
+        <item>Søn</item>
+    </string-array>
+</resources>
