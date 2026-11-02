@@ -22,6 +22,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Overtid"
+rootProject.name = "overtime-tracker"
 include(":app")
  
