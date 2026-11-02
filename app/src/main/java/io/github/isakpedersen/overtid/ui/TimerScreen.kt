@@ -1,5 +1,9 @@
 package io.github.isakpedersen.overtid.ui
 
+import android.Manifest
+import android.content.pm.PackageManager
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts.RequestPermission
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -15,6 +19,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -33,7 +38,22 @@ import io.github.isakpedersen.overtid.ui.theme.Subtle
 @Composable
 fun TimerScreen(viewModel: TimerViewModel = viewModel(factory = TimerViewModel.Factory)) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    state?.let { TimerContent(it, onStart = viewModel::start, onStop = viewModel::stop) }
+    val context = LocalContext.current
+    // The timer works either way, so the answer doesn't need handling here.
+    val notificationPermission = rememberLauncherForActivityResult(RequestPermission()) {}
+    state?.let {
+        TimerContent(
+            state = it,
+            onStart = {
+                val permission = Manifest.permission.POST_NOTIFICATIONS
+                if (context.checkSelfPermission(permission) != PackageManager.PERMISSION_GRANTED) {
+                    notificationPermission.launch(permission)
+                }
+                viewModel.start()
+            },
+            onStop = viewModel::stop,
+        )
+    }
 }
 
 @Composable
