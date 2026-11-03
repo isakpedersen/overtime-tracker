@@ -1,4 +1,4 @@
-package io.github.isakpedersen.overtid.ui
+package io.github.isakpedersen.overtimetracker.ui
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.DatePicker
@@ -14,13 +14,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
-import io.github.isakpedersen.overtid.R
-import io.github.isakpedersen.overtid.data.LogDay
-import io.github.isakpedersen.overtid.data.Session
-import io.github.isakpedersen.overtid.data.canAddSessionOn
-import io.github.isakpedersen.overtid.data.newSessionDraft
-import io.github.isakpedersen.overtid.ui.theme.Muted
-import io.github.isakpedersen.overtid.ui.theme.OvertidText
+import io.github.isakpedersen.overtimetracker.R
+import io.github.isakpedersen.overtimetracker.data.LogDay
+import io.github.isakpedersen.overtimetracker.data.Session
+import io.github.isakpedersen.overtimetracker.data.canAddSessionOn
+import io.github.isakpedersen.overtimetracker.data.newSessionDraft
+import io.github.isakpedersen.overtimetracker.ui.theme.Muted
+import io.github.isakpedersen.overtimetracker.ui.theme.OvertidText
 import java.time.Instant
 import java.time.LocalDate
 import java.time.YearMonth

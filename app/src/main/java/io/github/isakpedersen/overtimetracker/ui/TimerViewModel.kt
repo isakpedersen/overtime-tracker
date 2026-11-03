@@ -1,15 +1,15 @@
-package io.github.isakpedersen.overtid.ui
+package io.github.isakpedersen.overtimetracker.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
-import io.github.isakpedersen.overtid.OvertidApplication
-import io.github.isakpedersen.overtid.data.ActiveTimer
-import io.github.isakpedersen.overtid.data.OvertidDao
-import io.github.isakpedersen.overtid.data.Session
-import io.github.isakpedersen.overtid.data.minutes
+import io.github.isakpedersen.overtimetracker.OvertidApplication
+import io.github.isakpedersen.overtimetracker.data.ActiveTimer
+import io.github.isakpedersen.overtimetracker.data.OvertidDao
+import io.github.isakpedersen.overtimetracker.data.Session
+import io.github.isakpedersen.overtimetracker.data.minutes
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.SharingStarted

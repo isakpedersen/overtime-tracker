@@ -1,4 +1,4 @@
-package io.github.isakpedersen.overtid.ui
+package io.github.isakpedersen.overtimetracker.ui
 
 import android.content.Context
 import android.widget.Toast
@@ -50,16 +50,16 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import io.github.isakpedersen.overtid.R
-import io.github.isakpedersen.overtid.data.LogDay
-import io.github.isakpedersen.overtid.data.MonthLog
-import io.github.isakpedersen.overtid.ui.theme.Accent
-import io.github.isakpedersen.overtid.ui.theme.DividerColor
-import io.github.isakpedersen.overtid.ui.theme.Muted
-import io.github.isakpedersen.overtid.ui.theme.OnBackground
-import io.github.isakpedersen.overtid.ui.theme.Outline
-import io.github.isakpedersen.overtid.ui.theme.OvertidText
-import io.github.isakpedersen.overtid.ui.theme.Surface
+import io.github.isakpedersen.overtimetracker.R
+import io.github.isakpedersen.overtimetracker.data.LogDay
+import io.github.isakpedersen.overtimetracker.data.MonthLog
+import io.github.isakpedersen.overtimetracker.ui.theme.Accent
+import io.github.isakpedersen.overtimetracker.ui.theme.DividerColor
+import io.github.isakpedersen.overtimetracker.ui.theme.Muted
+import io.github.isakpedersen.overtimetracker.ui.theme.OnBackground
+import io.github.isakpedersen.overtimetracker.ui.theme.Outline
+import io.github.isakpedersen.overtimetracker.ui.theme.OvertidText
+import io.github.isakpedersen.overtimetracker.ui.theme.Surface
 import kotlinx.coroutines.launch
 import java.time.DayOfWeek
 import java.time.LocalDate

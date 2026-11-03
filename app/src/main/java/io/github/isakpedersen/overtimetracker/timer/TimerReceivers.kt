@@ -1,10 +1,10 @@
-package io.github.isakpedersen.overtid.timer
+package io.github.isakpedersen.overtimetracker.timer
 
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import io.github.isakpedersen.overtid.OvertidApplication
-import io.github.isakpedersen.overtid.data.OvertidDao
+import io.github.isakpedersen.overtimetracker.OvertidApplication
+import io.github.isakpedersen.overtimetracker.data.OvertidDao
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch

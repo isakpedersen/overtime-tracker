@@ -1,4 +1,4 @@
-package io.github.isakpedersen.overtid.ui
+package io.github.isakpedersen.overtimetracker.ui
 
 import android.content.Context
 import android.provider.Settings
@@ -42,13 +42,13 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
-import io.github.isakpedersen.overtid.R
-import io.github.isakpedersen.overtid.ui.theme.Accent
-import io.github.isakpedersen.overtid.ui.theme.AccentHalo
-import io.github.isakpedersen.overtid.ui.theme.Background
-import io.github.isakpedersen.overtid.ui.theme.OnAccent
-import io.github.isakpedersen.overtid.ui.theme.OvertidText
-import io.github.isakpedersen.overtid.ui.theme.Stop
+import io.github.isakpedersen.overtimetracker.R
+import io.github.isakpedersen.overtimetracker.ui.theme.Accent
+import io.github.isakpedersen.overtimetracker.ui.theme.AccentHalo
+import io.github.isakpedersen.overtimetracker.ui.theme.Background
+import io.github.isakpedersen.overtimetracker.ui.theme.OnAccent
+import io.github.isakpedersen.overtimetracker.ui.theme.OvertidText
+import io.github.isakpedersen.overtimetracker.ui.theme.Stop
 import kotlinx.coroutines.launch
 
 private val ButtonSize = 232.dp

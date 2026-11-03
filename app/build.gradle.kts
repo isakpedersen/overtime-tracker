@@ -6,13 +6,13 @@ plugins {
 }
 
 android {
-    namespace = "io.github.isakpedersen.overtid"
+    namespace = "io.github.isakpedersen.overtimetracker"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "io.github.isakpedersen.overtid"
+        applicationId = "io.github.isakpedersen.overtimetracker"
         minSdk = 34
         targetSdk = 37
         versionCode = 1

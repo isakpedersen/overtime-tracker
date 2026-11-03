@@ -1,4 +1,4 @@
-package io.github.isakpedersen.overtid.ui
+package io.github.isakpedersen.overtimetracker.ui
 
 import android.content.ContentResolver
 import android.net.Uri
@@ -7,14 +7,14 @@ import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.AP
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
-import io.github.isakpedersen.overtid.OvertidApplication
-import io.github.isakpedersen.overtid.data.MonthLog
-import io.github.isakpedersen.overtid.data.OvertidDao
-import io.github.isakpedersen.overtid.data.Session
-import io.github.isakpedersen.overtid.data.buildMonthLog
-import io.github.isakpedersen.overtid.data.defaultAddDate
-import io.github.isakpedersen.overtid.data.parseSessionsCsv
-import io.github.isakpedersen.overtid.data.sessionsToCsv
+import io.github.isakpedersen.overtimetracker.OvertidApplication
+import io.github.isakpedersen.overtimetracker.data.MonthLog
+import io.github.isakpedersen.overtimetracker.data.OvertidDao
+import io.github.isakpedersen.overtimetracker.data.Session
+import io.github.isakpedersen.overtimetracker.data.buildMonthLog
+import io.github.isakpedersen.overtimetracker.data.defaultAddDate
+import io.github.isakpedersen.overtimetracker.data.parseSessionsCsv
+import io.github.isakpedersen.overtimetracker.data.sessionsToCsv
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow

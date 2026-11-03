@@ -1,4 +1,4 @@
-package io.github.isakpedersen.overtid.data
+package io.github.isakpedersen.overtimetracker.data
 
 import java.time.DateTimeException
 import java.time.Duration

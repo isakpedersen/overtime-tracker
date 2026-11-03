@@ -1,6 +1,6 @@
-package io.github.isakpedersen.overtid.ui
+package io.github.isakpedersen.overtimetracker.ui
 
-import io.github.isakpedersen.overtid.data.Session
+import io.github.isakpedersen.overtimetracker.data.Session
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.YearMonth

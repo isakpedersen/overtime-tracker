@@ -1,4 +1,4 @@
-package io.github.isakpedersen.overtid.ui.theme
+package io.github.isakpedersen.overtimetracker.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.ExperimentalTextApi
@@ -9,7 +9,7 @@ import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
-import io.github.isakpedersen.overtid.R
+import io.github.isakpedersen.overtimetracker.R
 
 @OptIn(ExperimentalTextApi::class)
 private fun interFont(weight: FontWeight) = Font(

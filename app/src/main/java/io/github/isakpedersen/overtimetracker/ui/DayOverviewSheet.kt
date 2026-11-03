@@ -1,4 +1,4 @@
-package io.github.isakpedersen.overtid.ui
+package io.github.isakpedersen.overtimetracker.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -33,18 +33,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import io.github.isakpedersen.overtid.R
-import io.github.isakpedersen.overtid.data.LogDay
-import io.github.isakpedersen.overtid.data.Session
-import io.github.isakpedersen.overtid.data.edited
-import io.github.isakpedersen.overtid.data.minutes
-import io.github.isakpedersen.overtid.data.overlapping
-import io.github.isakpedersen.overtid.ui.theme.Accent
-import io.github.isakpedersen.overtid.ui.theme.DividerColor
-import io.github.isakpedersen.overtid.ui.theme.Muted
-import io.github.isakpedersen.overtid.ui.theme.OnBackground
-import io.github.isakpedersen.overtid.ui.theme.OvertidText
-import io.github.isakpedersen.overtid.ui.theme.Stop
+import io.github.isakpedersen.overtimetracker.R
+import io.github.isakpedersen.overtimetracker.data.LogDay
+import io.github.isakpedersen.overtimetracker.data.Session
+import io.github.isakpedersen.overtimetracker.data.edited
+import io.github.isakpedersen.overtimetracker.data.minutes
+import io.github.isakpedersen.overtimetracker.data.overlapping
+import io.github.isakpedersen.overtimetracker.ui.theme.Accent
+import io.github.isakpedersen.overtimetracker.ui.theme.DividerColor
+import io.github.isakpedersen.overtimetracker.ui.theme.Muted
+import io.github.isakpedersen.overtimetracker.ui.theme.OnBackground
+import io.github.isakpedersen.overtimetracker.ui.theme.OvertidText
+import io.github.isakpedersen.overtimetracker.ui.theme.Stop
 import java.time.LocalTime
 import java.time.ZoneId
 

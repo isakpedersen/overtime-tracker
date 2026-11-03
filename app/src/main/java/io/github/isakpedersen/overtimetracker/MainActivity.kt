@@ -1,4 +1,4 @@
-package io.github.isakpedersen.overtid
+package io.github.isakpedersen.overtimetracker
 
 import android.graphics.Color
 import android.os.Bundle
@@ -9,9 +9,9 @@ import androidx.activity.enableEdgeToEdge
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import io.github.isakpedersen.overtid.timer.TimerNotificationService
-import io.github.isakpedersen.overtid.ui.OvertidApp
-import io.github.isakpedersen.overtid.ui.theme.OvertidTheme
+import io.github.isakpedersen.overtimetracker.timer.TimerNotificationService
+import io.github.isakpedersen.overtimetracker.ui.OvertidApp
+import io.github.isakpedersen.overtimetracker.ui.theme.OvertidTheme
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {

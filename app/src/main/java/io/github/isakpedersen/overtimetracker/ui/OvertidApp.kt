@@ -1,4 +1,4 @@
-package io.github.isakpedersen.overtid.ui
+package io.github.isakpedersen.overtimetracker.ui
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
@@ -28,15 +28,15 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.max
-import io.github.isakpedersen.overtid.R
-import io.github.isakpedersen.overtid.ui.theme.Accent
-import io.github.isakpedersen.overtid.ui.theme.AccentContainer
-import io.github.isakpedersen.overtid.ui.theme.Background
-import io.github.isakpedersen.overtid.ui.theme.Muted
-import io.github.isakpedersen.overtid.ui.theme.NavBackground
-import io.github.isakpedersen.overtid.ui.theme.OnBackground
-import io.github.isakpedersen.overtid.ui.theme.Outline
-import io.github.isakpedersen.overtid.ui.theme.OvertidText
+import io.github.isakpedersen.overtimetracker.R
+import io.github.isakpedersen.overtimetracker.ui.theme.Accent
+import io.github.isakpedersen.overtimetracker.ui.theme.AccentContainer
+import io.github.isakpedersen.overtimetracker.ui.theme.Background
+import io.github.isakpedersen.overtimetracker.ui.theme.Muted
+import io.github.isakpedersen.overtimetracker.ui.theme.NavBackground
+import io.github.isakpedersen.overtimetracker.ui.theme.OnBackground
+import io.github.isakpedersen.overtimetracker.ui.theme.Outline
+import io.github.isakpedersen.overtimetracker.ui.theme.OvertidText
 
 private enum class Tab(@param:StringRes val label: Int, @param:DrawableRes val icon: Int) {
     Timer(R.string.tab_timer, R.drawable.ic_stopwatch),

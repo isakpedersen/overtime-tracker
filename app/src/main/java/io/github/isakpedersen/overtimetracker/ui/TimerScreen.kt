@@ -1,4 +1,4 @@
-package io.github.isakpedersen.overtid.ui
+package io.github.isakpedersen.overtimetracker.ui
 
 import android.Manifest
 import android.content.pm.PackageManager
@@ -28,12 +28,12 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import io.github.isakpedersen.overtid.R
-import io.github.isakpedersen.overtid.ui.theme.ClockIdle
-import io.github.isakpedersen.overtid.ui.theme.Muted
-import io.github.isakpedersen.overtid.ui.theme.OnBackground
-import io.github.isakpedersen.overtid.ui.theme.OvertidText
-import io.github.isakpedersen.overtid.ui.theme.Subtle
+import io.github.isakpedersen.overtimetracker.R
+import io.github.isakpedersen.overtimetracker.ui.theme.ClockIdle
+import io.github.isakpedersen.overtimetracker.ui.theme.Muted
+import io.github.isakpedersen.overtimetracker.ui.theme.OnBackground
+import io.github.isakpedersen.overtimetracker.ui.theme.OvertidText
+import io.github.isakpedersen.overtimetracker.ui.theme.Subtle
 
 @Composable
 fun TimerScreen(viewModel: TimerViewModel = viewModel(factory = TimerViewModel.Factory)) {

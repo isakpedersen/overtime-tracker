@@ -1,4 +1,4 @@
-package io.github.isakpedersen.overtid.ui.theme
+package io.github.isakpedersen.overtimetracker.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

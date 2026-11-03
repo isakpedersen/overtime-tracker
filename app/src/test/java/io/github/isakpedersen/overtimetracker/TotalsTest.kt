@@ -1,14 +1,14 @@
-package io.github.isakpedersen.overtid
+package io.github.isakpedersen.overtimetracker
 
-import io.github.isakpedersen.overtid.data.Session
-import io.github.isakpedersen.overtid.data.buildMonthLog
-import io.github.isakpedersen.overtid.data.canAddSessionOn
-import io.github.isakpedersen.overtid.data.defaultAddDate
-import io.github.isakpedersen.overtid.data.edited
-import io.github.isakpedersen.overtid.data.minutes
-import io.github.isakpedersen.overtid.data.newSessionDraft
-import io.github.isakpedersen.overtid.data.overlapping
-import io.github.isakpedersen.overtid.ui.timerUiState
+import io.github.isakpedersen.overtimetracker.data.Session
+import io.github.isakpedersen.overtimetracker.data.buildMonthLog
+import io.github.isakpedersen.overtimetracker.data.canAddSessionOn
+import io.github.isakpedersen.overtimetracker.data.defaultAddDate
+import io.github.isakpedersen.overtimetracker.data.edited
+import io.github.isakpedersen.overtimetracker.data.minutes
+import io.github.isakpedersen.overtimetracker.data.newSessionDraft
+import io.github.isakpedersen.overtimetracker.data.overlapping
+import io.github.isakpedersen.overtimetracker.ui.timerUiState
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test

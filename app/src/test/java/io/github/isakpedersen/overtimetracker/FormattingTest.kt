@@ -1,12 +1,12 @@
-package io.github.isakpedersen.overtid
+package io.github.isakpedersen.overtimetracker
 
-import io.github.isakpedersen.overtid.data.Session
-import io.github.isakpedersen.overtid.ui.formatClock
-import io.github.isakpedersen.overtid.ui.formatDate
-import io.github.isakpedersen.overtid.ui.formatDayNumber
-import io.github.isakpedersen.overtid.ui.formatDuration
-import io.github.isakpedersen.overtid.ui.formatMonthName
-import io.github.isakpedersen.overtid.ui.formatSessionRange
+import io.github.isakpedersen.overtimetracker.data.Session
+import io.github.isakpedersen.overtimetracker.ui.formatClock
+import io.github.isakpedersen.overtimetracker.ui.formatDate
+import io.github.isakpedersen.overtimetracker.ui.formatDayNumber
+import io.github.isakpedersen.overtimetracker.ui.formatDuration
+import io.github.isakpedersen.overtimetracker.ui.formatMonthName
+import io.github.isakpedersen.overtimetracker.ui.formatSessionRange
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import java.time.LocalDate

@@ -1,4 +1,4 @@
-package io.github.isakpedersen.overtid.timer
+package io.github.isakpedersen.overtimetracker.timer
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -11,10 +11,10 @@ import android.content.pm.ServiceInfo
 import android.graphics.drawable.Icon
 import android.os.IBinder
 import androidx.compose.ui.graphics.toArgb
-import io.github.isakpedersen.overtid.OvertidApplication
-import io.github.isakpedersen.overtid.R
-import io.github.isakpedersen.overtid.ui.formatTime
-import io.github.isakpedersen.overtid.ui.theme.Accent
+import io.github.isakpedersen.overtimetracker.OvertidApplication
+import io.github.isakpedersen.overtimetracker.R
+import io.github.isakpedersen.overtimetracker.ui.formatTime
+import io.github.isakpedersen.overtimetracker.ui.theme.Accent
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob

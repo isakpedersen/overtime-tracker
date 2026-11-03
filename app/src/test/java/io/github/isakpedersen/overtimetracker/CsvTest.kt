@@ -1,10 +1,10 @@
-package io.github.isakpedersen.overtid
+package io.github.isakpedersen.overtimetracker
 
-import io.github.isakpedersen.overtid.data.Session
-import io.github.isakpedersen.overtid.data.minutes
-import io.github.isakpedersen.overtid.data.newSessions
-import io.github.isakpedersen.overtid.data.parseSessionsCsv
-import io.github.isakpedersen.overtid.data.sessionsToCsv
+import io.github.isakpedersen.overtimetracker.data.Session
+import io.github.isakpedersen.overtimetracker.data.minutes
+import io.github.isakpedersen.overtimetracker.data.newSessions
+import io.github.isakpedersen.overtimetracker.data.parseSessionsCsv
+import io.github.isakpedersen.overtimetracker.data.sessionsToCsv
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
