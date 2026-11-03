@@ -81,6 +81,7 @@ Vertikal layout, `background`:
   - Helgedager: dagnummer i `muted`.
   - **Dager uten registrering: tom celle** (raden vises, men ingen verdi).
   - Etter siste dag: tekstknappen «+ Legg til økt manuelt» (muted). Vises ikke på fremtidige måneder.
+  - Under den: tekstknappene «Eksporter alle økter (CSV)» og «Importer økter (CSV)» (muted). Vises på alle måneder.
 - Starter på inneværende måned.
 
 ## Dagsoversikt og redigering
@@ -101,6 +102,10 @@ Vertikal layout, `background`:
 - En økts lengde regnes fra klokkeslettene som vises, uten sekunder, så 22:06 – 23:06 alltid er én time.
 - Dagstotal = sum av øktene som **starter** den dagen (lokal tidssone). Månedstotal = sum av dagene.
 - Formater: tidtaker `HH:MM:SS`, alle andre tider `H t MM min`.
+- CSV-eksport: brukeren velger hvor filen lagres (`overtid-ÅÅÅÅ-MM-DD.csv`). Kolonner `Dato;Start;Slutt;Minutter`,
+  semikolonseparert, sortert på start. Pågående økt er ikke med.
+- CSV-import: leser samme format og legger bare til økter, så ingenting endres eller slettes. Økter med samme start og
+  slutt som en lagret økt hoppes over. Er en rad ugyldig, importeres ingenting.
 - Mens tidtakeren går vises et varsel slik systemets stoppeklokke gjør det: lydløst, teller opp selv og har en
   STOPP-knapp. Trykk åpner appen. Varselet kommer tilbake etter omstart.
 - Android 14 og nyere lar brukeren sveipe bort varselet når telefonen er låst opp. Tidtakeren går videre, og

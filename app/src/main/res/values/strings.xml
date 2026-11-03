@@ -24,6 +24,16 @@
 
     <string name="day_total">Totalt %1$s</string>
     <string name="log_add_manually">+ Legg til økt manuelt</string>
+    <string name="log_export_csv">Eksporter alle økter (CSV)</string>
+    <string name="log_export_done">Økter eksportert</string>
+    <string name="log_export_failed">Kunne ikke eksportere øktene</string>
+    <string name="log_import_csv">Importer økter (CSV)</string>
+    <string name="log_import_failed">Kunne ikke lese filen. Ingen økter ble importert.</string>
+    <string name="log_import_already_saved">%1$s, %2$d fantes fra før</string>
+    <plurals name="log_import_added">
+        <item quantity="one">%1$d økt importert</item>
+        <item quantity="other">%1$d økter importert</item>
+    </plurals>
     <string name="session_add">Legg til økt</string>
     <string name="session_date">Dato</string>
     <string name="session_edit">Rediger økt</string>

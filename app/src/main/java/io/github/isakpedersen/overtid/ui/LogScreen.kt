@@ -1,5 +1,9 @@
 package io.github.isakpedersen.overtid.ui
 
+import android.content.Context
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -32,9 +36,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringArrayResource
@@ -54,6 +60,7 @@ import io.github.isakpedersen.overtid.ui.theme.OnBackground
 import io.github.isakpedersen.overtid.ui.theme.Outline
 import io.github.isakpedersen.overtid.ui.theme.OvertidText
 import io.github.isakpedersen.overtid.ui.theme.Surface
+import kotlinx.coroutines.launch
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.YearMonth
@@ -65,9 +72,42 @@ fun LogScreen(viewModel: LogViewModel = viewModel(factory = LogViewModel.Factory
     val log by viewModel.uiState.collectAsStateWithLifecycle()
     val openDate by viewModel.openDay.collectAsStateWithLifecycle()
     val addingDate by viewModel.addingToDay.collectAsStateWithLifecycle()
+
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val exportFile = rememberLauncherForActivityResult(
+        ActivityResultContracts.CreateDocument("text/csv"),
+    ) { uri ->
+        // No file means the user backed out of choosing where to save it.
+        if (uri != null) {
+            scope.launch {
+                val saved = viewModel.exportCsv(uri, context.contentResolver)
+                val message = if (saved) R.string.log_export_done else R.string.log_export_failed
+                Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    val importFile = rememberLauncherForActivityResult(
+        ActivityResultContracts.OpenDocument(),
+    ) { uri ->
+        if (uri != null) {
+            scope.launch {
+                val result = viewModel.importCsv(uri, context.contentResolver)
+                Toast.makeText(context, importMessage(context, result), Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+
     Column(Modifier.fillMaxSize()) {
         LogHeader(log, onPrevious = viewModel::previousMonth, onNext = viewModel::nextMonth)
-        DayList(log, onOpenDay = viewModel::openDay, onAddManually = viewModel::startAdding)
+        DayList(
+            log,
+            onOpenDay = viewModel::openDay,
+            onAddManually = viewModel::startAdding,
+            onExport = { exportFile.launch("overtid-${LocalDate.now()}.csv") },
+            onImport = { importFile.launch(arrayOf("text/*", "application/vnd.ms-excel")) },
+        )
     }
 
     log.days.find { it.date == addingDate }?.let { day ->
@@ -97,6 +137,16 @@ fun LogScreen(viewModel: LogViewModel = viewModel(factory = LogViewModel.Factory
             onUpdate = viewModel::updateSession,
             onDelete = viewModel::deleteSession,
         )
+    }
+}
+
+private fun importMessage(context: Context, result: CsvImport?): String {
+    if (result == null) return context.getString(R.string.log_import_failed)
+    val added = context.resources.getQuantityString(R.plurals.log_import_added, result.added, result.added)
+    return if (result.alreadySaved == 0) {
+        added
+    } else {
+        context.getString(R.string.log_import_already_saved, added, result.alreadySaved)
     }
 }
 
@@ -154,7 +204,13 @@ private fun MonthArrow(@DrawableRes icon: Int, description: String, onClick: () 
 }
 
 @Composable
-private fun DayList(log: MonthLog, onOpenDay: (LocalDate) -> Unit, onAddManually: () -> Unit) {
+private fun DayList(
+    log: MonthLog,
+    onOpenDay: (LocalDate) -> Unit,
+    onAddManually: () -> Unit,
+    onExport: () -> Unit,
+    onImport: () -> Unit,
+) {
     val weekdays = stringArrayResource(R.array.weekdays_short)
     val listState = rememberLazyListState()
     LaunchedEffect(log.month) { listState.scrollToItem(0) }
@@ -179,19 +235,24 @@ private fun DayList(log: MonthLog, onOpenDay: (LocalDate) -> Unit, onAddManually
         }
         // A future month has no days that can be logged yet.
         if (!log.month.isAfter(YearMonth.now())) {
-            item {
-                Box(
-                    modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    TextButton(
-                        onClick = onAddManually,
-                        colors = ButtonDefaults.textButtonColors(contentColor = Muted),
-                    ) {
-                        Text(stringResource(R.string.log_add_manually), style = OvertidText.Body)
-                    }
-                }
-            }
+            item { ListFooterButton(stringResource(R.string.log_add_manually), onAddManually) }
+        }
+        item { ListFooterButton(stringResource(R.string.log_export_csv), onExport) }
+        item { ListFooterButton(stringResource(R.string.log_import_csv), onImport) }
+    }
+}
+
+@Composable
+private fun ListFooterButton(text: String, onClick: () -> Unit) {
+    Box(
+        modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        TextButton(
+            onClick = onClick,
+            colors = ButtonDefaults.textButtonColors(contentColor = Muted),
+        ) {
+            Text(text, style = OvertidText.Body)
         }
     }
 }

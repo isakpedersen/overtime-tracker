@@ -1,5 +1,7 @@
 package io.github.isakpedersen.overtid.ui
 
+import android.content.ContentResolver
+import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
 import androidx.lifecycle.viewModelScope
@@ -11,6 +13,9 @@ import io.github.isakpedersen.overtid.data.OvertidDao
 import io.github.isakpedersen.overtid.data.Session
 import io.github.isakpedersen.overtid.data.buildMonthLog
 import io.github.isakpedersen.overtid.data.defaultAddDate
+import io.github.isakpedersen.overtid.data.parseSessionsCsv
+import io.github.isakpedersen.overtid.data.sessionsToCsv
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -20,9 +25,13 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.IOException
 import java.time.LocalDate
 import java.time.YearMonth
 import java.time.ZoneId
+
+data class CsvImport(val added: Int, val alreadySaved: Int)
 
 class LogViewModel(private val dao: OvertidDao) : ViewModel() {
     private val month = MutableStateFlow(YearMonth.now())
@@ -86,6 +95,38 @@ class LogViewModel(private val dao: OvertidDao) : ViewModel() {
 
     fun deleteSession(session: Session) {
         viewModelScope.launch { dao.deleteSession(session) }
+    }
+
+    /** Writes every saved session to the file at [uri], and returns whether that worked. */
+    suspend fun exportCsv(uri: Uri, resolver: ContentResolver): Boolean {
+        val csv = sessionsToCsv(dao.allSessions(), ZoneId.systemDefault())
+        return withContext(Dispatchers.IO) {
+            try {
+                val stream = resolver.openOutputStream(uri, "wt") ?: return@withContext false
+                stream.use { it.write(csv.toByteArray()) }
+                true
+            } catch (_: IOException) {
+                false
+            } catch (_: SecurityException) {
+                false
+            }
+        }
+    }
+
+    /** Adds the sessions from the file at [uri], or returns null if it can't be read as one. */
+    suspend fun importCsv(uri: Uri, resolver: ContentResolver): CsvImport? {
+        val csv = withContext(Dispatchers.IO) {
+            try {
+                resolver.openInputStream(uri)?.use { it.bufferedReader().readText() }
+            } catch (_: IOException) {
+                null
+            } catch (_: SecurityException) {
+                null
+            }
+        } ?: return null
+        val sessions = parseSessionsCsv(csv, ZoneId.systemDefault()) ?: return null
+        val added = dao.importSessions(sessions)
+        return CsvImport(added = added, alreadySaved = sessions.size - added)
     }
 
     companion object {

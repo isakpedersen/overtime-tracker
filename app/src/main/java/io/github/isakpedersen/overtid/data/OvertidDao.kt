@@ -19,6 +19,9 @@ interface OvertidDao {
     @Query("SELECT * FROM sessions WHERE start >= :from AND start < :to ORDER BY start")
     fun observeSessionsStartedBetween(from: Instant, to: Instant): Flow<List<Session>>
 
+    @Query("SELECT * FROM sessions ORDER BY start")
+    suspend fun allSessions(): List<Session>
+
     /** Does nothing if a timer is already running, so a double tap keeps the first start time. */
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun startTimer(timer: ActiveTimer)
@@ -36,6 +39,17 @@ interface OvertidDao {
 
     @Insert
     suspend fun insertSession(session: Session)
+
+    @Insert
+    suspend fun insertSessions(sessions: List<Session>)
+
+    /** Adds the sessions that aren't already saved, and returns how many that was. */
+    @Transaction
+    suspend fun importSessions(sessions: List<Session>): Int {
+        val added = newSessions(sessions, allSessions())
+        insertSessions(added)
+        return added.size
+    }
 
     @Query("DELETE FROM active_timer")
     suspend fun clearActiveTimer()
