@@ -41,6 +41,7 @@ import io.github.isakpedersen.overtimetracker.ui.theme.OvertidText
 private enum class Tab(@param:StringRes val label: Int, @param:DrawableRes val icon: Int) {
     Timer(R.string.tab_timer, R.drawable.ic_stopwatch),
     Log(R.string.tab_log, R.drawable.ic_calendar),
+    Bank(R.string.tab_bank, R.drawable.ic_bank),
 }
 
 @Composable
@@ -86,6 +87,7 @@ fun OvertidApp() {
             when (selectedTab) {
                 Tab.Timer -> TimerScreen()
                 Tab.Log -> LogScreen()
+                Tab.Bank -> BankScreen()
             }
         }
     }

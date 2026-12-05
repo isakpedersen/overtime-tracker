@@ -3,6 +3,7 @@
 
     <string name="tab_timer">Tidtaker</string>
     <string name="tab_log">Logg</string>
+    <string name="tab_bank">Bank</string>
 
     <string name="timer_overline">OVERTID</string>
     <string name="timer_status_idle">Ikke startet</string>
@@ -24,15 +25,15 @@
 
     <string name="day_total">Totalt %1$s</string>
     <string name="log_add_manually">+ Legg til økt manuelt</string>
-    <string name="log_export_csv">Eksporter alle økter (CSV)</string>
-    <string name="log_export_done">Økter eksportert</string>
-    <string name="log_export_failed">Kunne ikke eksportere øktene</string>
-    <string name="log_import_csv">Importer økter (CSV)</string>
-    <string name="log_import_failed">Kunne ikke lese filen. Ingen økter ble importert.</string>
+    <string name="log_export_csv">Eksporter økter og uttak (CSV)</string>
+    <string name="log_export_done">Økter og uttak eksportert</string>
+    <string name="log_export_failed">Kunne ikke eksportere filen</string>
+    <string name="log_import_csv">Importer økter og uttak (CSV)</string>
+    <string name="log_import_failed">Kunne ikke lese filen. Ingenting ble importert.</string>
     <string name="log_import_already_saved">%1$s, %2$d fantes fra før</string>
     <plurals name="log_import_added">
-        <item quantity="one">%1$d økt importert</item>
-        <item quantity="other">%1$d økter importert</item>
+        <item quantity="one">%1$d rad importert</item>
+        <item quantity="other">%1$d rader importert</item>
     </plurals>
     <string name="session_add">Legg til økt</string>
     <string name="session_date">Dato</string>
@@ -48,6 +49,24 @@
     <string name="session_end_before_start_warning">Slutt er før start.</string>
     <string name="session_overlap_warning">Overlapper med %1$s.</string>
     <string name="session_confirm_question">Er du sikker på at dette stemmer?</string>
+
+    <string name="bank_overline">I BANKEN</string>
+    <string name="bank_summary">Opptjent %1$s · Tatt ut %2$s</string>
+    <string name="bank_withdraw">Ta ut timer</string>
+    <string name="bank_withdrawals">UTTAK</string>
+    <string name="bank_empty">Ingen uttak ennå</string>
+    <string name="withdrawal_time_off">Avspasering</string>
+    <string name="withdrawal_payout">Utbetaling</string>
+    <string name="withdrawal_hours">Timer</string>
+    <string name="withdrawal_minutes">Minutter</string>
+    <string name="withdrawal_balance_after">Igjen i banken: %1$s</string>
+    <string name="withdrawal_overdrawn_warning">Du tar ut mer enn du har i banken.</string>
+    <string name="withdrawal_invalid_length">Skriv inn en varighet. Minutter kan være 0–59.</string>
+    <string name="withdrawal_edit">Rediger uttak</string>
+    <string name="withdrawal_delete">Slett uttak</string>
+    <string name="withdrawal_delete_title">Slette uttaket?</string>
+    <string name="withdrawal_delete_message">%1$s legges tilbake i banken.</string>
+
     <string name="action_ok">OK</string>
     <string name="action_save">Lagre</string>
     <string name="action_save_anyway">Lagre likevel</string>

@@ -31,6 +31,7 @@ tabulære sifre (`fontFeatureSettings = "tnum"`) så tidtakeren ikke hopper.
 |---|---|---|---|
 | Tidtaker | 64 sp | 500 | letterSpacing −0.04em, tnum |
 | START/STOPP | 28 sp | 700 | letterSpacing 0.12em |
+| Saldo (bank) | 40 sp | 500 | accent, tnum |
 | Dato-overskrift | 26 sp | 500 | |
 | Månedsnavn (logg) | 24 sp | 500 | |
 | Månedstotal | 20 sp | 500 | accent, tnum |
@@ -40,9 +41,10 @@ tabulære sifre (`fontFeatureSettings = "tnum"`) så tidtakeren ikke hopper.
 
 ## Navigasjon
 
-Material 3 `NavigationBar` med to faner, bakgrunn `navBackground`, 1 dp `outline` over:
+Material 3 `NavigationBar` med tre faner, bakgrunn `navBackground`, 1 dp `outline` over:
 1. **Tidtaker** – klokke/stoppeklokke-ikon
 2. **Logg** – kalender-ikon
+3. **Bank** – bank-ikon
 
 Aktiv fane: ikon og tekst i `accent`, indikatorpille 64×32 dp i `accentContainer`.
 Inaktiv: `muted`. Strek-ikoner (outlined), 22 dp.
@@ -81,8 +83,18 @@ Vertikal layout, `background`:
   - Helgedager: dagnummer i `muted`.
   - **Dager uten registrering: tom celle** (raden vises, men ingen verdi).
   - Etter siste dag: tekstknappen «+ Legg til økt manuelt» (muted). Vises ikke på fremtidige måneder.
-  - Under den: tekstknappene «Eksporter alle økter (CSV)» og «Importer økter (CSV)» (muted). Vises på alle måneder.
+  - Under den: tekstknappene «Eksporter økter og uttak (CSV)» og «Importer økter og uttak (CSV)» (muted). Vises på alle måneder.
 - Starter på inneværende måned.
+
+## Skjerm 3 – Bank
+
+- **Header** (samme padding som Tidtaker): «I BANKEN» (overline), saldoen i `accent` (`stop` hvis negativ), og under
+  den «Opptjent 20 t 00 min · Tatt ut 7 t 30 min» (muted). Så knappen «Ta ut timer», fylt `accent` i full bredde.
+- **Liste** «UTTAK», nyeste først: type og dato til venstre, varighet, rediger og slett til høyre.
+  Uten uttak: «Ingen uttak ennå». Sletting må bekreftes og legger timene tilbake.
+- **Dialog:** Avspasering eller Utbetaling, dato (også frem i tid), timer og minutter. Foreslår avspasering i dag på
+  7 t 30 min, en vanlig arbeidsdag. Viser hva som blir igjen i banken.
+- Tas det ut mer enn saldoen, vises et varsel i `stop` og knappen blir «Lagre likevel».
 
 ## Dagsoversikt og redigering
 
@@ -101,11 +113,14 @@ Vertikal layout, `background`:
 - STOPP lagrer en økt `(id, start: Instant, end: Instant)` i Room.
 - En økts lengde regnes fra klokkeslettene som vises, uten sekunder, så 22:06 – 23:06 alltid er én time.
 - Dagstotal = sum av øktene som **starter** den dagen (lokal tidssone). Månedstotal = sum av dagene.
+- Saldo = alle økter minus alle uttak, uansett måned. Uttak trekkes fra med en gang, også når datoen er frem i tid.
+  Loggen og månedstotalen viser bare opptjent overtid. Pågående økt telles først når den stoppes.
 - Formater: tidtaker `HH:MM:SS`, alle andre tider `H t MM min`.
-- CSV-eksport: brukeren velger hvor filen lagres (`overtid-ÅÅÅÅ-MM-DD.csv`). Kolonner `Dato;Start;Slutt;Minutter`,
-  semikolonseparert, sortert på start. Pågående økt er ikke med.
-- CSV-import: leser samme format og legger bare til økter, så ingenting endres eller slettes. Økter med samme start og
-  slutt som en lagret økt hoppes over. Er en rad ugyldig, importeres ingenting.
+- CSV-eksport: brukeren velger hvor filen lagres (`overtid-ÅÅÅÅ-MM-DD.csv`). Kolonner `Dato;Start;Slutt;Minutter;Type`,
+  semikolonseparert, øktene først og så uttakene. Type er `Overtid`, `Avspasering` eller `Utbetaling`. Uttak har tomme
+  klokkeslett og negative minutter, så summen av kolonnen er saldoen. Pågående økt er ikke med.
+- CSV-import: leser samme format, og eldre filer uten `Type`, og legger bare til, så ingenting endres eller slettes. Økter med samme start og
+  slutt som en lagret økt hoppes over, og det samme gjelder like uttak. Er en rad ugyldig, importeres ingenting.
 - Mens tidtakeren går vises et varsel slik systemets stoppeklokke gjør det: lydløst, teller opp selv og har en
   STOPP-knapp. Trykk åpner appen. Varselet kommer tilbake etter omstart.
 - Android 14 og nyere lar brukeren sveipe bort varselet når telefonen er låst opp. Tidtakeren går videre, og

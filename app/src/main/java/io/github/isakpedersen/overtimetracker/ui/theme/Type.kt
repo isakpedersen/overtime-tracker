@@ -39,6 +39,7 @@ object OvertidText {
     )
     val Action = interStyle(28, FontWeight.Bold).copy(letterSpacing = 0.12.em)
     val DateHeading = interStyle(26, FontWeight.Medium)
+    val Balance = interStyle(40, FontWeight.Medium).copy(fontFeatureSettings = TABULAR_FIGURES)
     val MonthName = interStyle(24, FontWeight.Medium)
     val MonthTotal = interStyle(20, FontWeight.Medium).copy(fontFeatureSettings = TABULAR_FIGURES)
     val Body = interStyle(15).copy(fontFeatureSettings = TABULAR_FIGURES)

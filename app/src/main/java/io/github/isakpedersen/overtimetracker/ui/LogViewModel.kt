@@ -8,13 +8,14 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import io.github.isakpedersen.overtimetracker.OvertidApplication
+import io.github.isakpedersen.overtimetracker.data.CsvEntries
 import io.github.isakpedersen.overtimetracker.data.MonthLog
 import io.github.isakpedersen.overtimetracker.data.OvertidDao
 import io.github.isakpedersen.overtimetracker.data.Session
 import io.github.isakpedersen.overtimetracker.data.buildMonthLog
 import io.github.isakpedersen.overtimetracker.data.defaultAddDate
-import io.github.isakpedersen.overtimetracker.data.parseSessionsCsv
-import io.github.isakpedersen.overtimetracker.data.sessionsToCsv
+import io.github.isakpedersen.overtimetracker.data.entriesToCsv
+import io.github.isakpedersen.overtimetracker.data.parseCsv
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -97,9 +98,12 @@ class LogViewModel(private val dao: OvertidDao) : ViewModel() {
         viewModelScope.launch { dao.deleteSession(session) }
     }
 
-    /** Writes every saved session to the file at [uri], and returns whether that worked. */
+    /** Writes every saved session and withdrawal to the file at [uri], and returns whether that worked. */
     suspend fun exportCsv(uri: Uri, resolver: ContentResolver): Boolean {
-        val csv = sessionsToCsv(dao.allSessions(), ZoneId.systemDefault())
+        val csv = entriesToCsv(
+            CsvEntries(dao.allSessions(), dao.allWithdrawals()),
+            ZoneId.systemDefault(),
+        )
         return withContext(Dispatchers.IO) {
             try {
                 val stream = resolver.openOutputStream(uri, "wt") ?: return@withContext false
@@ -113,7 +117,7 @@ class LogViewModel(private val dao: OvertidDao) : ViewModel() {
         }
     }
 
-    /** Adds the sessions from the file at [uri], or returns null if it can't be read as one. */
+    /** Adds the sessions and withdrawals from the file at [uri], or returns null if it can't be read as one. */
     suspend fun importCsv(uri: Uri, resolver: ContentResolver): CsvImport? {
         val csv = withContext(Dispatchers.IO) {
             try {
@@ -124,9 +128,9 @@ class LogViewModel(private val dao: OvertidDao) : ViewModel() {
                 null
             }
         } ?: return null
-        val sessions = parseSessionsCsv(csv, ZoneId.systemDefault()) ?: return null
-        val added = dao.importSessions(sessions)
-        return CsvImport(added = added, alreadySaved = sessions.size - added)
+        val entries = parseCsv(csv, ZoneId.systemDefault()) ?: return null
+        val added = dao.importEntries(entries)
+        return CsvImport(added = added, alreadySaved = entries.size - added)
     }
 
     companion object {

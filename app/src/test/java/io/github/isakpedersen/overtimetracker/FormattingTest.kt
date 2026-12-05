@@ -28,6 +28,8 @@ class FormattingTest {
         assertEquals("0 t 45 min", formatDuration(45))
         assertEquals("2 t 05 min", formatDuration(125))
         assertEquals("12 t 30 min", formatDuration(750))
+        assertEquals("−0 t 30 min", formatDuration(-30))
+        assertEquals("−1 t 05 min", formatDuration(-65))
     }
 
     @Test

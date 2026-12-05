@@ -22,6 +22,16 @@ interface OvertidDao {
     @Query("SELECT * FROM sessions ORDER BY start")
     suspend fun allSessions(): List<Session>
 
+    @Query("SELECT * FROM sessions ORDER BY start")
+    fun observeAllSessions(): Flow<List<Session>>
+
+    @Query("SELECT * FROM withdrawals ORDER BY date, id")
+    suspend fun allWithdrawals(): List<Withdrawal>
+
+    /** Newest first, as they are listed on screen. */
+    @Query("SELECT * FROM withdrawals ORDER BY date DESC, id DESC")
+    fun observeWithdrawals(): Flow<List<Withdrawal>>
+
     /** Does nothing if a timer is already running, so a double tap keeps the first start time. */
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun startTimer(timer: ActiveTimer)
@@ -43,12 +53,14 @@ interface OvertidDao {
     @Insert
     suspend fun insertSessions(sessions: List<Session>)
 
-    /** Adds the sessions that aren't already saved, and returns how many that was. */
+    /** Adds the entries that aren't already saved, and returns how many that was. */
     @Transaction
-    suspend fun importSessions(sessions: List<Session>): Int {
-        val added = newSessions(sessions, allSessions())
-        insertSessions(added)
-        return added.size
+    suspend fun importEntries(entries: CsvEntries): Int {
+        val sessions = newSessions(entries.sessions, allSessions())
+        val withdrawals = newWithdrawals(entries.withdrawals, allWithdrawals())
+        insertSessions(sessions)
+        insertWithdrawals(withdrawals)
+        return sessions.size + withdrawals.size
     }
 
     @Query("DELETE FROM active_timer")
@@ -59,4 +71,16 @@ interface OvertidDao {
 
     @Delete
     suspend fun deleteSession(session: Session)
+
+    @Insert
+    suspend fun insertWithdrawal(withdrawal: Withdrawal)
+
+    @Insert
+    suspend fun insertWithdrawals(withdrawals: List<Withdrawal>)
+
+    @Update
+    suspend fun updateWithdrawal(withdrawal: Withdrawal)
+
+    @Delete
+    suspend fun deleteWithdrawal(withdrawal: Withdrawal)
 }

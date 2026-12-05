@@ -33,6 +33,35 @@ val Session.minutes: Long
         end.truncatedTo(ChronoUnit.MINUTES),
     ).toMinutes()
 
+/** Every hour ever logged, less what has been taken out. Negative if more was taken out than logged. */
+data class Bank(
+    val earnedMinutes: Long,
+    val withdrawals: List<Withdrawal>,
+) {
+    val withdrawnMinutes: Long = withdrawals.sumOf { it.minutes }
+    val balanceMinutes: Long = earnedMinutes - withdrawnMinutes
+
+    /** What would be left if [withdrawal] were saved, replacing its old version if it has one. */
+    fun balanceAfter(withdrawal: Withdrawal): Long {
+        val replaced = withdrawals.find { it.id == withdrawal.id }?.minutes ?: 0L
+        return balanceMinutes + replaced - withdrawal.minutes
+    }
+}
+
+fun buildBank(sessions: List<Session>, withdrawals: List<Withdrawal>): Bank =
+    Bank(earnedMinutes = sessions.sumOf { it.minutes }, withdrawals = withdrawals)
+
+/**
+ * The length typed as hours and minutes, or null if it isn't a valid length above zero. An empty
+ * field counts as zero.
+ */
+fun parseLength(hours: String, minutes: String): Long? {
+    val h = hours.ifEmpty { "0" }.toIntOrNull() ?: return null
+    val m = minutes.ifEmpty { "0" }.toIntOrNull() ?: return null
+    if (h < 0 || m !in 0..59) return null
+    return (h * 60L + m).takeIf { it > 0 }
+}
+
 /**
  * The other sessions that share time with this one, compared in whole minutes like [minutes], so
  * one session ending at 17:00 and another starting at 17:00 don't overlap.
